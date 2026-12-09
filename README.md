@@ -2,7 +2,7 @@
 
 A Unix shell written in C from scratch, running on a Raspberry Pi 5 (ARM64).
 
-> 🚧 Work in progress — currently on **M0: setup** (toolchain, Makefile, gdb, valgrind, git).
+> 🚧 Work in progress — Starting M1:read=eval loop.
 
 ## Why
 I'm building this to learn how Linux really works under the hood:
@@ -13,7 +13,7 @@ part myself in C, without libraries.
 Coming soon.
 
 ## Roadmap
-- [ ] M0 — Setup: toolchain, Makefile, gdb, valgrind, git
+- [X] M0 — Setup: toolchain, Makefile, gdb, valgrind, git
 - [ ] M1 — Read-eval loop: prompt, `getline()`, Ctrl+D, `exit`
 - [ ] M2 — Parsing: split input into tokens / `argv`
 - [ ] M3 — Running programs: `fork()`, `execvp()`, `waitpid()`, `PATH`
