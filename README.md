@@ -2,7 +2,7 @@
 
 A Unix shell written in C from scratch, running on a Raspberry Pi 5 (ARM64).
 
-> 🚧 Work in progress — Starting M1:read=eval loop.
+> 🚧 Work in progress — Starting M1: read-eval loop.
 
 ## Why
 I'm building this to learn how Linux really works under the hood:
