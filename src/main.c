@@ -11,11 +11,18 @@ int main(void)
         fflush(stdout);
         ssize_t nread = getline(&line, &cap, stdin);
         if (nread == -1) {
-            break;
+            if (feof(stdin)) {
+                printf("\n");
+                break;
+            } else {
+                fprintf(stderr, "myshell: read error\n");
+                free(line);
+                return EXIT_FAILURE;
+            }
         }
         printf("You typed: %s", line);
     }
     free(line);
 
-    return 0;
+    return EXIT_SUCCESS;
 }
