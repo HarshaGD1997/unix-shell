@@ -1,7 +1,21 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(void)
 {
+    char *line = NULL;
+    size_t cap = 0;
+    while (1) {
+        printf("myshell> ");
+        fflush(stdout);
+        ssize_t nread = getline(&line, &cap, stdin);
+        if (nread == -1) {
+            break;
+        }
+        printf("You typed: %s", line);
+    }
+    free(line);
 
     return 0;
 }
