@@ -20,7 +20,10 @@ int main(void)
                 return EXIT_FAILURE;
             }
         }
-        printf("You typed: %s", line);
+        if (nread > 0 && line[nread - 1] == '\n') {
+            line[nread - 1] = '\0';
+        }
+        printf("You typed: %s\n", line);
     }
     free(line);
 
