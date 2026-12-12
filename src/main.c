@@ -27,7 +27,11 @@ int main(void)
         if (strcmp(line, "exit") == 0) {
             break;
         }
-        printf("You typed: %s\n", line);
+        char *tok = strtok(line, " \t");
+        while (tok != NULL) {
+            printf("[%s]\n", tok);
+            tok = strtok(NULL, " \t");
+        }
     }
     free(line);
 
