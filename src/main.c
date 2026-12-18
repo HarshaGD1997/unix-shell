@@ -24,16 +24,34 @@ int main(void)
         if (nread > 0 && line[nread - 1] == '\n') {
             line[nread - 1] = '\0';
         }
-        if (strcmp(line, "exit") == 0) {
-            break;
-        }
+        char **argv = NULL;
+        size_t n = 0;
         char *tok = strtok(line, " \t");
         while (tok != NULL) {
-            printf("[%s]\n", tok);
+            char **temp = realloc(argv, (n + 2) * sizeof(*argv));
+            if (temp == NULL) {
+                fprintf(stderr, "myshell: out of memory\n");
+                free(argv);
+                free(line);
+                return EXIT_FAILURE;
+            }
+            argv = temp;
+            argv[n++] = tok;
+            argv[n] = NULL;
             tok = strtok(NULL, " \t");
         }
+        if (argv == NULL) {
+            continue;
+        }
+        if (strcmp(argv[0], "exit") == 0) {
+            free(argv);
+            break;
+        }
+        for (size_t i = 0; argv[i] != NULL; i++) {
+            printf("argv[%zu] = [%s]\n", i, argv[i]);
+        }
+        free(argv);
     }
     free(line);
-
     return EXIT_SUCCESS;
 }
