@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
+#include "parser.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,25 +25,17 @@ int main(void)
         if (nread > 0 && line[nread - 1] == '\n') {
             line[nread - 1] = '\0';
         }
-        char **argv = NULL;
-        size_t n = 0;
-        char *tok = strtok(line, " \t");
-        while (tok != NULL) {
-            char **temp = realloc(argv, (n + 2) * sizeof(*argv));
-            if (temp == NULL) {
-                fprintf(stderr, "myshell: out of memory\n");
-                free(argv);
-                free(line);
-                return EXIT_FAILURE;
-            }
-            argv = temp;
-            argv[n++] = tok;
-            argv[n] = NULL;
-            tok = strtok(NULL, " \t");
-        }
+        char **argv = parse_line(line);
         if (argv == NULL) {
+            fprintf(stderr, "myshell: out of memory\n");
+            free(line);
+            return EXIT_FAILURE;
+        }
+        if (argv[0] == NULL) {
+            free(argv);
             continue;
         }
+
         if (strcmp(argv[0], "exit") == 0) {
             free(argv);
             break;
