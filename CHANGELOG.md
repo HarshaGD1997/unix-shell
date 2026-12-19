@@ -6,6 +6,18 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Added
+- Split input on spaces and tabs into a NULL-terminated `argv` array
+- `make format` and `make lint` targets using clang-format
+
+### Changed
+- Print each argument on its own line instead of echoing the whole line
+- `exit` now works with spaces around it
+- Blank lines show a new prompt instead of being echoed
+- Parsing moved from `src/main.c` to `src/parser.c`
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
