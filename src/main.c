@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
+#include "parser.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,12 +25,26 @@ int main(void)
         if (nread > 0 && line[nread - 1] == '\n') {
             line[nread - 1] = '\0';
         }
-        if (strcmp(line, "exit") == 0) {
+        char **argv = parse_line(line);
+        if (argv == NULL) {
+            fprintf(stderr, "myshell: out of memory\n");
+            free(line);
+            return EXIT_FAILURE;
+        }
+        if (argv[0] == NULL) {
+            free(argv);
+            continue;
+        }
+
+        if (strcmp(argv[0], "exit") == 0) {
+            free(argv);
             break;
         }
-        printf("You typed: %s\n", line);
+        for (size_t i = 0; argv[i] != NULL; i++) {
+            printf("argv[%zu] = [%s]\n", i, argv[i]);
+        }
+        free(argv);
     }
     free(line);
-
     return EXIT_SUCCESS;
 }
