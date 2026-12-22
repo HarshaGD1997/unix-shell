@@ -6,6 +6,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
 ### Added
 - Run external programs with `fork()`, `execvp()` and `waitpid()`, searching `PATH`
 - Print an error when a command cannot be run, and keep the shell open

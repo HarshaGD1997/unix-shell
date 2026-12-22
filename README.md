@@ -2,7 +2,7 @@
 
 A Unix shell written in C from scratch, running on a Raspberry Pi 5 (ARM64).
 
-> 🚧 Work in progress — M0 to M3 done. Next M4: built-ins.
+> 🚧 Work in progress — M0 to M3 done. Next: M4, built-ins.
 
 [![CI](https://github.com/HarshaGD1997/unix-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshaGD1997/unix-shell/actions/workflows/ci.yml)
 
