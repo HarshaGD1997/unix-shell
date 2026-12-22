@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
+#include "exec.h"
 #include "parser.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -40,9 +41,9 @@ int main(void)
             free(argv);
             break;
         }
-        for (size_t i = 0; argv[i] != NULL; i++) {
-            printf("argv[%zu] = [%s]\n", i, argv[i]);
-        }
+
+        run_command(argv);
+
         free(argv);
     }
     free(line);
