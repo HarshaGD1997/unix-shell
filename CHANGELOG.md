@@ -6,6 +6,15 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Run external programs with `fork()`, `execvp()` and `waitpid()`, searching `PATH`
+- Print an error when a command cannot be run, and keep the shell open
+- GitHub Actions CI that runs `make` and `make lint` on ARM64
+
+### Changed
+- Commands now run instead of printing each argument
+- Process code lives in `src/exec.c`
+
 ## [0.2.0] - 2026-12-19
 
 ### Added
