@@ -44,10 +44,14 @@ int main(void)
         }
 
         if (strcmp(argv[0], "cd") == 0) {
-            if (argv[1] == NULL) {
-                fprintf(stderr, "cd: missing folder\n");
-            } else if (chdir(argv[1]) == -1) {
-                perror(argv[1]);
+            char *folder = argv[1];
+            if (folder == NULL) {
+                folder = getenv("HOME");
+            }
+            if (folder == NULL) {
+                fprintf(stderr, "cd: HOME not set\n");
+            } else if (chdir(folder) == -1) {
+                perror(folder);
             }
             free(argv);
             continue;
