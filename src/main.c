@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 int main(void)
 {
@@ -40,6 +41,16 @@ int main(void)
         if (strcmp(argv[0], "exit") == 0) {
             free(argv);
             break;
+        }
+
+        if (strcmp(argv[0], "cd") == 0) {
+            if (argv[1] == NULL) {
+                fprintf(stderr, "cd: missing folder\n");
+            } else if (chdir(argv[1]) == -1) {
+                perror(argv[1]);
+            }
+            free(argv);
+            continue;
         }
 
         run_command(argv);
