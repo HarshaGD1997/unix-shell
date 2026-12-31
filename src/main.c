@@ -57,6 +57,17 @@ int main(void)
             continue;
         }
 
+        if (strcmp(argv[0], "pwd") == 0) {
+            char dir[4096];
+            if (getcwd(dir, sizeof(dir)) == NULL) {
+                perror("pwd");
+            } else {
+                printf("%s\n", dir);
+            }
+            free(argv);
+            continue;
+        }
+
         run_command(argv);
 
         free(argv);
