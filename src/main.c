@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
+#include "builtins.h"
 #include "exec.h"
 #include "parser.h"
 #include <stdio.h>
@@ -42,8 +43,9 @@ int main(void)
             break;
         }
 
-        run_command(argv);
-
+        if (!run_builtin(argv)) {
+            run_command(argv);
+        }
         free(argv);
     }
     free(line);

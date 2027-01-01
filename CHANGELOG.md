@@ -6,6 +6,15 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Added
+- `cd` changes the shell's folder; with no folder it goes to `HOME`
+- `pwd` prints the current folder without starting another program
+
+### Changed
+- Built-in commands live in `src/builtins.c`
+
 ## [0.3.0] - 2026-12-22
 
 ### Added
