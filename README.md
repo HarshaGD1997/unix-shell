@@ -2,7 +2,7 @@
 
 A Unix shell written in C from scratch, running on a Raspberry Pi 5 (ARM64).
 
-> 🚧 Work in progress — M0 to M3 done. Next: M4, built-ins.
+> 🚧 Work in progress — M0 to M4 done. Next: M5, errors and exit codes.
 
 [![CI](https://github.com/HarshaGD1997/unix-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshaGD1997/unix-shell/actions/workflows/ci.yml)
 
@@ -11,6 +11,7 @@ A Unix shell written in C from scratch, running on a Raspberry Pi 5 (ARM64).
 - Finds programs through `PATH`
 - Waits for each command to finish before showing the next prompt
 - `exit` or Ctrl+D leaves the shell
+- Built-in `cd` and `pwd`; plain `cd` goes to your home folder
 
 ## Why
 I'm building this to learn how Linux really works under the hood:
@@ -33,7 +34,7 @@ For development: `make format` fixes the code style, `make lint` checks it
 - [X] M1 — Read-eval loop: prompt, `getline()`, Ctrl+D, `exit`
 - [X] M2 — Parsing: split input into tokens / `argv`
 - [X] M3 — Running programs: `fork()`, `execvp()`, `waitpid()`, `PATH`
-- [ ] M4 — Built-ins: `cd`, `pwd`, `exit`
+- [X] M4 — Built-ins: `cd`, `pwd`, `exit`
 - [ ] M5 — Errors and exit codes: `errno`, `perror`, `$?`
 - [ ] M6 — Redirection: `<`, `>`, `>>`
 - [ ] M7 — Pipes: `cmd1 | cmd2 | ...`
